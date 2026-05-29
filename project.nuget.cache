@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "dgSpecHash": "STHpAy8ftVU=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\user\\Desktop\\cybersecurity_awareness_chatbot\\cybersecurity_awareness_chatbot\\cybersecurity_awareness_chatbot.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\user\\.nuget\\packages\\logo\\0.2.19\\logo.0.2.19.nupkg.sha512",
+    "C:\\Users\\user\\.nuget\\packages\\logofx.core\\2.2.7\\logofx.core.2.2.7.nupkg.sha512",
+    "C:\\Users\\user\\.nuget\\packages\\microsoft.netcore.platforms\\1.1.0\\microsoft.netcore.platforms.1.1.0.nupkg.sha512",
+    "C:\\Users\\user\\.nuget\\packages\\microsoft.netcore.targets\\1.1.0\\microsoft.netcore.targets.1.1.0.nupkg.sha512",
+    "C:\\Users\\user\\.nuget\\packages\\microsoft.win32.systemevents\\10.0.8\\microsoft.win32.systemevents.10.0.8.nupkg.sha512",
+    "C:\\Users\\user\\.nuget\\packages\\smallbasic.workbook\\1.2.0\\smallbasic.workbook.1.2.0.nupkg.sha512",
+    "C:\\Users\\user\\.nuget\\packages\\system.drawing.common\\10.0.8\\system.drawing.common.10.0.8.nupkg.sha512",
+    "C:\\Users\\user\\.nuget\\packages\\system.drawing.primitives\\4.3.0\\system.drawing.primitives.4.3.0.nupkg.sha512",
+    "C:\\Users\\user\\.nuget\\packages\\system.runtime\\4.3.0\\system.runtime.4.3.0.nupkg.sha512",
+    "C:\\Users\\user\\.nuget\\packages\\system.runtime.extensions\\4.3.0\\system.runtime.extensions.4.3.0.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1701",
+      "level": "Warning",
+      "message": "Package 'Logo 0.2.19' was restored using '.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1' instead of the project target framework 'net8.0-windows7.0'. This package may not be fully compatible with your project.",
+      "projectPath": "C:\\Users\\user\\Desktop\\cybersecurity_awareness_chatbot\\cybersecurity_awareness_chatbot\\cybersecurity_awareness_chatbot.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\user\\Desktop\\cybersecurity_awareness_chatbot\\cybersecurity_awareness_chatbot\\cybersecurity_awareness_chatbot.csproj",
+      "libraryId": "Logo",
+      "targetGraphs": [
+        "net8.0-windows"
+      ]
+    },
+    {
+      "code": "NU1701",
+      "level": "Warning",
+      "message": "Package 'SmallBasic.Workbook 1.2.0' was restored using '.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1' instead of the project target framework 'net8.0-windows7.0'. This package may not be fully compatible with your project.",
+      "projectPath": "C:\\Users\\user\\Desktop\\cybersecurity_awareness_chatbot\\cybersecurity_awareness_chatbot\\cybersecurity_awareness_chatbot.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\user\\Desktop\\cybersecurity_awareness_chatbot\\cybersecurity_awareness_chatbot\\cybersecurity_awareness_chatbot.csproj",
+      "libraryId": "SmallBasic.Workbook",
+      "targetGraphs": [
+        "net8.0-windows"
+      ]
+    }
+  ]
+}

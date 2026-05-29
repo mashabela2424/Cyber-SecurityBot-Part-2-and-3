@@ -1,0 +1,125 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "cybersecurity_awareness_chatbot/1.0.0": {
+        "dependencies": {
+          "Logo": "0.2.19",
+          "LogoFX.Core": "2.2.7",
+          "System.Drawing.Common": "10.0.8"
+        },
+        "runtime": {
+          "cybersecurity_awareness_chatbot.dll": {}
+        }
+      },
+      "Logo/0.2.19": {
+        "dependencies": {
+          "SmallBasic.Workbook": "1.2.0"
+        },
+        "runtime": {
+          "lib/net45/Logo.dll": {
+            "assemblyVersion": "0.2.19.0",
+            "fileVersion": "0.2.19.0"
+          }
+        }
+      },
+      "LogoFX.Core/2.2.7": {
+        "runtime": {
+          "lib/netstandard2.0/LogoFX.Core.dll": {
+            "assemblyVersion": "2.2.7.0",
+            "fileVersion": "2.2.7.0"
+          }
+        }
+      },
+      "Microsoft.Win32.SystemEvents/10.0.8": {
+        "runtime": {
+          "lib/net8.0/Microsoft.Win32.SystemEvents.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.826.23019"
+          }
+        },
+        "runtimeTargets": {
+          "runtimes/win/lib/net8.0/Microsoft.Win32.SystemEvents.dll": {
+            "rid": "win",
+            "assetType": "runtime",
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.826.23019"
+          }
+        }
+      },
+      "SmallBasic.Workbook/1.2.0": {
+        "runtime": {
+          "lib/net45/SmallBasicLibrary.dll": {
+            "assemblyVersion": "1.2.0.0",
+            "fileVersion": "1.2.0.0"
+          }
+        }
+      },
+      "System.Drawing.Common/10.0.8": {
+        "dependencies": {
+          "Microsoft.Win32.SystemEvents": "10.0.8"
+        },
+        "runtime": {
+          "lib/net8.0/System.Drawing.Common.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.826.23019"
+          },
+          "lib/net8.0/System.Private.Windows.Core.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.826.23019"
+          },
+          "lib/net8.0/System.Private.Windows.GdiPlus.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.826.23019"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "cybersecurity_awareness_chatbot/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Logo/0.2.19": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-aRfPDd+4pPI1b2xOnZhFMISbuYSJzhHaBYJ0avedWBB3b1wT03RHBeu/lxFZPl/8P0kUSLFPVpnPr2vPNbbMww==",
+      "path": "logo/0.2.19",
+      "hashPath": "logo.0.2.19.nupkg.sha512"
+    },
+    "LogoFX.Core/2.2.7": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-UoFVap0WyMJY6Sx51eLIcloHKBU33XHwiGwpOmvaF9z0zRX8YGhdzwRLub+7o6FruKQf6R7ZaXGOs1z2d0lTeA==",
+      "path": "logofx.core/2.2.7",
+      "hashPath": "logofx.core.2.2.7.nupkg.sha512"
+    },
+    "Microsoft.Win32.SystemEvents/10.0.8": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-J9+VT0lkrA7wW38CGxO2sZd+iH9C0qzioMi/2ztpT32WOVr+04uNqFIrxisTRf+mvtXLtdqcio1AoS0vfAVLLQ==",
+      "path": "microsoft.win32.systemevents/10.0.8",
+      "hashPath": "microsoft.win32.systemevents.10.0.8.nupkg.sha512"
+    },
+    "SmallBasic.Workbook/1.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-j15SnHp9iW7RpdfYDtYtqgWoLFR/M9OvtTJyLJO3KjnRklcgsTIW2fCdkPMB+ZvOuTzsVtUx/f5kY2zD/8f21A==",
+      "path": "smallbasic.workbook/1.2.0",
+      "hashPath": "smallbasic.workbook.1.2.0.nupkg.sha512"
+    },
+    "System.Drawing.Common/10.0.8": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-LCISd6JAF80vsy9L6wuetZeOMR3FH+SwKovw5Zl0Nov9pB9ZOiCSqvOfMzooypPItQLv0mGfEePjJ1nCCQztNw==",
+      "path": "system.drawing.common/10.0.8",
+      "hashPath": "system.drawing.common.10.0.8.nupkg.sha512"
+    }
+  }
+}
