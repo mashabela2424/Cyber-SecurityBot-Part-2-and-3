@@ -1,0 +1,307 @@
+﻿<Window x:Class="cybersecurity_awareness_chatbot.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:cybersecurity_awareness_chatbot"
+        mc:Ignorable="d"
+        Title="Cybersecurity Awareness ChatBot" 
+        Height="700" 
+        Width="950"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5"
+        ResizeMode="CanResize"
+        MinHeight="550"
+        MinWidth="750">
+
+    <Window.Resources>
+        <!-- Message Styles for User Messages -->
+        <Style x:Key="UserMessageStyle" TargetType="Border">
+            <Setter Property="Background" Value="#4A90E2"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Margin" Value="5,5,20,5"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="MaxWidth" Value="550"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="2" ShadowDepth="1" Opacity="0.15"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Message Styles for Bot Messages -->
+        <Style x:Key="BotMessageStyle" TargetType="Border">
+            <Setter Property="Background" Value="#E8E8E8"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Margin" Value="20,5,5,5"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="MaxWidth" Value="550"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="2" ShadowDepth="1" Opacity="0.1"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Button Styles -->
+        <Style TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="MinWidth" Value="80"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Opacity" Value="0.9"/>
+                    <Setter Property="Cursor" Value="Hand"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- TextBox Style -->
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="MinHeight" Value="40"/>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#4A90E2"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Header with Logo -->
+            <RowDefinition Height="Auto"/>
+            <!-- Sentiment Indicator -->
+            <RowDefinition Height="*"/>
+            <!-- Main content: Chat + Task Assistant side-by-side -->
+            <RowDefinition Height="Auto"/>
+            <!-- Input Area -->
+            <RowDefinition Height="Auto"/>
+            <!-- Status Bar -->
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header with Logo Image -->
+        <Border Grid.Row="0" Background="#2C3E50" Padding="12">
+            <StackPanel>
+                <!-- JPEG Logo Image -->
+                <Image x:Name="LogoImage" 
+                       Source="chatbotlogo.jpeg" 
+                       Width="180" 
+                       Height="90"
+                       HorizontalAlignment="Center"
+                       Stretch="Uniform"
+                       Margin="0,0,0,5"/>
+
+                <!-- Title -->
+                <TextBlock x:Name="WelcomeText" 
+                           Text="Cybersecurity Awareness ChatBot" 
+                           FontSize="20" 
+                           FontWeight="Bold" 
+                           Foreground="#4A90E2"
+                           HorizontalAlignment="Center"
+                           Margin="0,5,0,5"/>
+
+                <!-- Subtitle -->
+                <TextBlock Text="Your Personal Cybersecurity Assistant" 
+                           FontSize="12" 
+                           Foreground="#BDC3C7"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Sentiment Indicator Bar -->
+        <Border Grid.Row="1" Background="#ECF0F1" Padding="5,3" BorderBrush="#D5D8DC" BorderThickness="0,0,0,1">
+            <WrapPanel HorizontalAlignment="Center">
+                <TextBlock Text="User Sentiment: " Foreground="#7F8C8D" FontSize="12"/>
+                <TextBlock x:Name="SentimentText" Text="Neutral" Foreground="#2C3E50" FontWeight="Bold" FontSize="12"/>
+                <Rectangle Width="1" Height="14" Fill="#BDC3C7" Margin="12,0,0,0"/>
+                <TextBlock x:Name="TopicIndicator" Text="Ready to assist" Foreground="#7F8C8D" FontSize="12" Margin="10,0,0,0"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- Main content area: Chat (left) and Task Assistant (right) with a GridSplitter -->
+        <Grid Grid.Row="2" Margin="10,8,10,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="6" />
+                <ColumnDefinition Width="320" MinWidth="180" MaxWidth="600" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Chat History ScrollViewer (left column) -->
+            <ScrollViewer x:Name="ChatScrollViewer"
+                          Grid.Column="0"
+                          VerticalScrollBarVisibility="Auto"
+                          Background="White"
+                          HorizontalScrollBarVisibility="Disabled">
+                <StackPanel x:Name="ChatStackPanel"
+                            Margin="10"
+                            Orientation="Vertical"/>
+            </ScrollViewer>
+
+            <!-- Resizer between chat and task assistant -->
+            <GridSplitter Grid.Column="1"
+                          Width="6"
+                          Background="#E0E0E0"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          ShowsPreview="True"
+                          ResizeBehavior="PreviousAndNext"/>
+
+            <!-- Task Assistant (right column) -->
+            <Border Grid.Column="2" Background="#FFFFFF" BorderBrush="#E6E6E6" BorderThickness="1,0,0,0" Padding="12" CornerRadius="6">
+                <StackPanel>
+                    <TextBlock Text="Task Assistant" FontSize="16" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,8" />
+
+                    <!-- Layout: left side inputs + buttons, right side list -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="3*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Inputs and action buttons -->
+                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                            <TextBlock Text="Title" FontSize="12" Foreground="#7F8C8D"/>
+                            <TextBox x:Name="TaskTitleTextBox" Margin="0,4,0,8" />
+
+                            <TextBlock Text="Description" FontSize="12" Foreground="#7F8C8D"/>
+                            <TextBox x:Name="TaskDescriptionTextBox" Margin="0,4,0,8" AcceptsReturn="True" Height="80" TextWrapping="Wrap"/>
+
+                            <TextBlock Text="Reminder Date" FontSize="12" Foreground="#7F8C8D"/>
+                            <DatePicker x:Name="ReminderDatePicker" Margin="0,4,0,12" />
+
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                <Button x:Name="AddTaskButton" Content="Add Task" Width="100" Background="#4A90E2" Foreground="White" Margin="0,0,8,0"/>
+                                <Button x:Name="ViewTasksButton" Content="View Tasks" Width="100" Background="#27AE60" Foreground="White"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,8,0,0">
+                                <Button x:Name="DeleteTaskButton" Content="Delete Task" Width="100" Background="#E74C3C" Foreground="White" Margin="0,0,8,0"/>
+                                <Button x:Name="MarkCompleteButton" Content="Mark Complete" Width="100" Background="#F39C12" Foreground="White"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Tasks list -->
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Tasks" FontSize="12" Foreground="#7F8C8D"/>
+                            <ListBox x:Name="TasksListBox" Margin="0,4,0,0" Height="160" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Input Area -->
+        <Border Grid.Row="3"
+                Background="#F8F9FA"
+                Padding="10"
+                BorderBrush="#DEE2E6"
+                BorderThickness="0,1,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Message Input Box -->
+                <TextBox x:Name="InputTextBox" 
+                         Grid.Column="0"
+                         Padding="10"
+                         MinHeight="40"
+                         MaxHeight="100"
+                         VerticalContentAlignment="Center"
+                         KeyDown="InputTextBox_KeyDown"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         ToolTip="Type your message and press Enter to send"
+                         IsEnabled="True"/>
+
+                <!-- Send Button -->
+                <Button x:Name="SendButton" 
+                        Grid.Column="1"
+                        Content="Send" 
+                        Width="80" 
+                        Margin="10,0,5,0"
+                        Background="#4A90E2" 
+                        Foreground="White"
+                        Click="SendButton_Click"
+                        IsEnabled="True"/>
+
+                <!-- Clear Chat Button -->
+                <Button x:Name="ClearButton"
+                        Grid.Column="2"
+                        Content="Clear"
+                        Width="80"
+                        Margin="5,0,5,0"
+                        Background="#E74C3C"
+                        Foreground="White"
+                        Click="ClearButton_Click"
+                        ToolTip="Clear all chat history"/>
+
+                <!-- Quick Topics Button -->
+                <Button x:Name="TopicsButton"
+                        Grid.Column="3"
+                        Content="Topics"
+                        Width="80"
+                        Margin="5,0,0,0"
+                        Background="#27AE60"
+                        Foreground="White"
+                        Click="TopicsButton_Click"
+                        ToolTip="Show available cybersecurity topics"/>
+            </Grid>
+        </Border>
+
+        <!-- (Task Assistant moved into the right-side column of the main content grid.) -->
+
+        <!-- Status Bar -->
+        <StatusBar Grid.Row="5" Background="#2C3E50">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" 
+                           Text="Initializing..." 
+                           Foreground="White"
+                           FontSize="11"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock x:Name="UserStatusText" 
+                           Text="Not logged in" 
+                           Foreground="#BDC3C7"
+                           FontSize="11"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Memory: " Foreground="#4A90E2" FontSize="11"/>
+                    <TextBlock x:Name="MemoryStatusText" 
+                               Text="0 items" 
+                               Foreground="#4A90E2"
+                               FontSize="11"/>
+                </StackPanel>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Topics: " Foreground="#F39C12" FontSize="11"/>
+                    <TextBlock x:Name="TopicCountText" 
+                               Text="8 Available" 
+                               Foreground="#F39C12"
+                               FontSize="11"/>
+                </StackPanel>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
